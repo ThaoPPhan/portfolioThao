@@ -5,7 +5,8 @@ window.PROFILE = {
   focus: 'Real-Time Systems, Robotics and Edge AI',
   email: 'phan070803@gmail.com',
   github: 'https://github.com/ThaoPPhan',
-  linkedin: 'https://www.linkedin.com/in/thaophan378/'
+  linkedin: 'https://www.linkedin.com/in/thaophan378/',
+  resume: 'assets/docs/Thao_Phan_Resume_EN.pdf'
 };
 
 window.GROUPS = ['Embedded and real-time', 'Robotics and autonomous systems', 'AI, machine learning and security', 'Quantum computing', 'Communications and full-stack', 'Engineering design', 'UI design'];
@@ -13,6 +14,8 @@ window.GROUPS = ['Embedded and real-time', 'Robotics and autonomous systems', 'A
 window.PROJECTS = [
   { id: 'bebe-safe', group: 0, name: 'BEBE SAFE', sub: 'Real-time infant monitoring system', when: 'Jan – Apr 2026',
     tech: ['C', 'STM32F446RE', 'STM32 HAL', 'I2C', 'ADC', 'UART'], big: ['180 ms', 'critical-alert latency, against a 250 ms limit'],
+    report: 'assets/docs/bebe-safe/Rapport_BeBe_SAFE.pdf', video: 'assets/docs/bebe-safe/bebe-safe.mp4',
+    videoDoc: 'assets/docs/bebe-safe/Vidéo éducative.pdf',
     points: ['Developed C firmware on a 3-person team that monitors body temperature, heart rate, motion, smoke, room temperature and humidity.',
       'Wrote a register-level I2C driver for the MAX30102 optical sensor and a safety state machine with normal, warning and critical states.',
       'Traced a shared I2C bus lockup with a logic analyzer and fixed it with longer timeouts and bus recovery.',

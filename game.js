@@ -186,7 +186,7 @@ function setLight(v) {
 // ---------- panel
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 const btn = (text, f) => { const b = el('button', text); b.type = 'button'; b.onclick = f; return b; };
-const link = (text, href) => { const a = el('a', text, 'btn'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const link = (text, href) => { const a = el('a', text, 'btn'); a.href = encodeURI(href); a.target = '_blank'; a.rel = 'noopener'; return a; };
 const bullets = arr => { const u = el('ul'); arr.forEach(x => u.append(el('li', x))); return u; };
 const setHash = h => { try { if (location.hash !== h) history.replaceState(null, '', h || location.pathname + location.search); } catch {} };
 function show(id) {
@@ -202,10 +202,11 @@ function show(id) {
     panel.append(el('p', p.sub)); if (p.when) panel.append(el('p', p.when, 'soft')); if (p.award) panel.append(el('p', p.award, 'award'));
     if (p.big) { const b = el('p', '', 'big'); b.append(el('b', p.big[0]), el('span', p.big[1])); panel.append(b); }
     panel.append(bullets(p.points), el('h3', 'Built with'), el('p', p.tech.join(', ')));
-    if (p.link) { const l = el('div', '', 'links'); l.append(link('Open the site', p.link)); panel.append(l); }
+    if (p.video) { const v = el('video'); v.src = p.video; v.controls = true; panel.append(v); }
+    if (p.link || p.report || p.videoDoc) { const l = el('div', '', 'links'); if (p.link) l.append(link('Open the site', p.link)); if (p.report) l.append(link('Project report', p.report)); if (p.videoDoc) l.append(link('Educational video (PDF)', p.videoDoc)); panel.append(l); }
   } else {
     const g = PAGES[id]; panel.append(el('p', g.sub, 'soft')); g.blocks.forEach(([t, a]) => { if (t) panel.append(el('h3', t)); if (a.length > 1) panel.append(bullets(a)); else panel.append(el('p', a[0])); });
-    if (id === 'contact' || id === 'about') { const l = el('div', '', 'links'); l.append(link(PROFILE.email, 'mailto:' + PROFILE.email), link('GitHub: ThaoPPhan', PROFILE.github), link('LinkedIn: thaophan378', PROFILE.linkedin)); panel.append(l); }
+    if (id === 'contact' || id === 'about') { const l = el('div', '', 'links'); l.append(link(PROFILE.email, 'mailto:' + PROFILE.email), link('GitHub: ThaoPPhan', PROFILE.github), link('LinkedIn: thaophan378', PROFILE.linkedin), link('Resume', PROFILE.resume)); panel.append(l); }
   }
   h.focus({ preventScroll: true }); setHash('#' + id);
 }
