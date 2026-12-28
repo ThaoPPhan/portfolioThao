@@ -202,8 +202,9 @@ function show(id) {
     panel.append(el('p', p.sub)); if (p.when) panel.append(el('p', p.when, 'soft')); if (p.award) panel.append(el('p', p.award, 'award'));
     if (p.big) { const b = el('p', '', 'big'); b.append(el('b', p.big[0]), el('span', p.big[1])); panel.append(b); }
     panel.append(bullets(p.points), el('h3', 'Built with'), el('p', p.tech.join(', ')));
+    if (p.photo) { const im = el('img'); im.src = p.photo; im.alt = p.name; panel.append(im); }
     if (p.video) { const v = el('video'); v.src = p.video; v.controls = true; panel.append(v); }
-    if (p.link || p.report || p.videoDoc) { const l = el('div', '', 'links'); if (p.link) l.append(link('Open the site', p.link)); if (p.report) l.append(link('Project report', p.report)); if (p.videoDoc) l.append(link('Educational video (PDF)', p.videoDoc)); panel.append(l); }
+    if (p.link || p.report || p.videoDoc || p.docs) { const l = el('div', '', 'links'); if (p.link) l.append(link('Open the site', p.link)); if (p.report) l.append(link('Project report', p.report)); if (p.videoDoc) l.append(link('Educational video (PDF)', p.videoDoc)); (p.docs || []).forEach(d => l.append(link(d.label, d.href))); panel.append(l); }
   } else {
     const g = PAGES[id]; panel.append(el('p', g.sub, 'soft')); g.blocks.forEach(([t, a]) => { if (t) panel.append(el('h3', t)); if (a.length > 1) panel.append(bullets(a)); else panel.append(el('p', a[0])); });
     if (id === 'contact' || id === 'about') { const l = el('div', '', 'links'); l.append(link(PROFILE.email, 'mailto:' + PROFILE.email), link('GitHub: ThaoPPhan', PROFILE.github), link('LinkedIn: thaophan378', PROFILE.linkedin), link('Resume', PROFILE.resume)); panel.append(l); }
