@@ -33,6 +33,14 @@ window.PROJECTS = [
     points: ['Designed a synchronized state-machine controller with clock division and real-time state transitions.', 'Validated the controller in simulation and on hardware.'] },
   { id: 'robros', group: 1, name: 'RobROS', sub: 'Autonomous ground robot, team captain', when: 'Nov 2026', award: '2nd place, PEO Ottawa Robotics Competition',
     tech: ['Raspberry Pi 4', 'Python', 'Motor control', 'Computer vision', 'IoT'], big: ['2nd of 9', 'as captain of an 8-person team'],
+    photo: 'assets/docs/robros/robros-team.jpg', report: 'assets/docs/robros/Robros_D2_Design_Record (1).pdf',
+    docs: [
+      { label: 'Poster', href: 'assets/docs/robros/Robros_D5_Poster.pdf' },
+      { label: 'Competition poster (PEO Ottawa)', href: 'assets/docs/robros/PEO Ottawa Robotics Competition Poster.pdf' },
+      { label: 'BOM and cost', href: 'assets/docs/robros/Robros_D3_BOM_and_Cost.pdf' },
+      { label: 'Testing results', href: 'assets/docs/robros/Robros_D4_Testing_Results.pdf' },
+      { label: 'Manufacturing', href: 'assets/docs/robros/Robros_D8.pdf' }
+    ],
     points: ['Led the build end to end and did most of the hands-on work, from electrical and motor-control interfaces to IoT remote control and computer-vision code.',
       'Delivered camera-guided obstacle-course traversal and transport of a 1 kg payload.', 'Integrated sensing, control and communication on a single Raspberry Pi 4.'] },
   { id: 'air-drone', group: 1, name: 'AIR Drone AI Agent', sub: 'Perception-to-action flight autonomy', when: 'Autonomy hackathon, 2026',
